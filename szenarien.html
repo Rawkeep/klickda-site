@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klickda — Lagen, die Sie kennen</title>
-  <meta name="description" content="Sieben echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal und Service — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta name="description" content="Acht echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service und Vertrieb — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
   <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
   <meta property="og:description" content="Vom Exportversand bis zum Kundenservice, in SAP, Business Central und Dataverse: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Sieben Lagen, drei Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Acht Lagen, drei Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -298,7 +298,46 @@
     </form>
   </section>
 
-  <section class="abschnitt abschnitt-hell" id="naechster-schritt">
+  <section class="abschnitt abschnitt-hell" id="vertrieb-quartal">
+    <h2 data-reveal>8 · Vertrieb: acht Wochen vor Quartalsende</h2>
+    <p class="abschnitt-intro" data-reveal>Microsoft Dataverse · Dynamics 365 Sales — und Business Central · Verkaufsangebote</p>
+    <p data-reveal>Montag, der 2. November, acht Wochen vor Quartalsende. In der Pipeline stehen 48 offene Chancen; bei 11 liegt das Abschlussdatum in der Vergangenheit, und die Prognose zählt sie trotzdem — 4 davon stehen bei höchstens 10 % und sind in Wahrheit verloren. 17 Chancen sollen bis zum 31. Dezember schließen. In Business Central liegen 8 Angebotsentwürfe, die nie hinausgingen; 6 gesendete Angebote laufen diese Woche ab, ohne dass jemand nachgefasst hat; 5 hat der Kunde angenommen, ein Auftrag fehlt — der Umsatz fehlt im Quartal.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="offen">48</span></dt><dd>offene Verkaufschancen</dd></div>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="ueberschritten">11</span></dt><dd>mit Abschlussdatum in der Vergangenheit</dd></div>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="leichen">4</span></dt><dd>davon bei höchstens 10 % — die Regel schlägt sie zum Verlieren vor</dd></div>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="quartal">17</span></dt><dd>sollen bis zum 31. Dezember schließen</dd></div>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="entwuerfe">8</span></dt><dd>Angebotsentwürfe, nie gesendet</dd></div>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="laufenAb">6</span></dt><dd>gesendete Angebote, die diese Woche ablaufen</dd></div>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="angenommen">5</span></dt><dd>angenommen, noch kein Auftrag</dd></div>
+      <div><dt><span data-szenario="vertrieb-quartal" data-zahl="abgelaufen">3</span></dt><dd>schon abgelaufen, nicht angenommen</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-vertrieb-quartal.png" width="1280" height="800" alt="Klickda, Bereich Vertrieb: Verkaufschancen, Sicht „Abschlussdatum überschritten": 11 Chancen mit Spalten Chance, Kunde, Wert, Wahrscheinlichkeit, Abschluss, Status; je Zeile die Knöpfe „Gewonnen …", „Verloren …" und „Verschieben …"; oben die Bereiche Vertrieb: Verkaufschancen und Vertrieb: Angebote." loading="lazy">
+      <figcaption>Die Sicht „Abschlussdatum überschritten" aus der Demo — Kunde und Status sind die Texte, die Dataverse selbst liefert; Gewinnen und Verlieren laufen über WinOpportunity und LoseOpportunity, Rückgängig öffnet wieder.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>Sales: Pipeline nach Abschlussdatum filtern, Chance öffnen, als verloren schließen oder Datum und Wahrscheinlichkeit ändern, speichern. Business Central: Angebot suchen, senden; Gültigkeit ändern und erneut senden; angenommenes Angebot öffnen, „Auftrag erstellen", bestätigen. Was liegen bleibt, steht in der Quartalsprognose — als Umsatz, der nie kommt, oder als Auftrag, der fehlt.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Abschlussdatum überschritten" zeigt die elf. Die Regel schlägt die vier Leichen zum Verlieren vor, „Alle freigeben" schließt sie über LoseOpportunity mit Grund im Protokoll; die sieben anderen wandern mit „Verschieben …" ins nächste Quartal — Datum und Wahrscheinlichkeit in einem Klick. Senden bleibt eine Entscheidung je Angebot, „Verlängern und senden" erledigt die auslaufenden, und die angenommenen werden nach Freigabe Aufträge.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="vertrieb-quartal" data-vorgaenge="30" data-minuten="3" data-klicks="23" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Tag, Pipeline und Angebote<input name="vorgaenge" type="number" min="0" value="30"></label>
+        <label>Minuten je Vorgang in der Chance oder im Angebot<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">90 min</dt><dd>je Tag in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">5,75 min</dt><dd>je Tag mit Klickda (zwei Regel-Freigaben, ein Klick je Verschiebung, Entwurf und Verlängerung)</dd></div>
+        <div><dt data-aus="stundenJahr">351 h</dt><dd>gewonnen im Jahr</dd></div>
+        <div><dt data-aus="euroJahr">22.818 €</dt><dd>im Jahr — vor der Prognose, die mit verlorenen Chancen rechnet</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Chance oder Angebot, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt" id="naechster-schritt">
     <h2 data-reveal>Ihre Lage ist eine vierte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
     <p class="held-aktion" data-reveal>
