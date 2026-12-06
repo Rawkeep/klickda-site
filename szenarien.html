@@ -222,6 +222,43 @@
     </form>
   </section>
 
+  <section class="abschnitt abschnitt-hell" id="einkauf-buchhaltung">
+    <h2 data-reveal>6 · Einkauf und Buchhaltung: Freitag vor dem Zahllauf</h2>
+    <p class="abschnitt-intro" data-reveal>SAP S/4HANA · API_SUPPLIERINVOICE_PROCESS_SRV — und Business Central · Lieferanten, Einkaufsrechnungen</p>
+    <p data-reveal>Montag läuft der Zahllauf. In SAP stehen 16 Lieferantenrechnungen mit Zahlsperre, 11 davon fällig bis Mittwoch — bei 7 ist es eine Preisabweichung unter 500 €, die das Haus ohnehin freigibt, nur sieht das in MRBR niemand auf einen Blick. In Business Central warten 12 Einkaufsrechnungen als Entwurf auf die Buchung, 9 gebuchte sind überfällig, und 5 Lieferanten tragen eine Zahlsperre aus einer Reklamation, die längst erledigt ist.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="einkauf-buchhaltung" data-zahl="gesperrt">16</span></dt><dd>Lieferantenrechnungen mit Zahlsperre</dd></div>
+      <div><dt><span data-szenario="einkauf-buchhaltung" data-zahl="gesperrtFaellig">11</span></dt><dd>davon fällig binnen drei Tagen — Skonto in Gefahr</dd></div>
+      <div><dt><span data-szenario="einkauf-buchhaltung" data-zahl="kleinbetraege">7</span></dt><dd>Preisabweichung unter 500 € — die Regel schlägt sie vor</dd></div>
+      <div><dt><span data-szenario="einkauf-buchhaltung" data-zahl="entwuerfe">12</span></dt><dd>Einkaufsrechnungen im Entwurf, zu buchen</dd></div>
+      <div><dt><span data-szenario="einkauf-buchhaltung" data-zahl="ueberfaellig">9</span></dt><dd>gebuchte Einkaufsrechnungen überfällig</dd></div>
+      <div><dt><span data-szenario="einkauf-buchhaltung" data-zahl="zahlsperreOhneSaldo">5</span></dt><dd>Lieferanten mit Zahlsperre ohne offenen Saldo</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-einkauf-buchhaltung.png" width="1280" height="800" alt="Klickda, Bereich Lieferantenrechnungen, Sicht „Gesperrt, fällig binnen 3 Tagen": 11 Rechnungen mit Spalten Rechnung, Lieferant, Belegdatum, Fällig, Brutto, Zahlsperre, Status; je Zeile die Knöpfe „Freigeben" und „Stornieren …"; oben die Bereiche Lieferantenrechnungen, Einkauf: Lieferanten, Einkauf: Rechnungen." loading="lazy">
+      <figcaption>Die Sicht „Gesperrt, fällig binnen 3 Tagen" aus der Demo — Freigabe als Funktionsimport mit zusammengesetztem Schlüssel aus Rechnung und Geschäftsjahr; der Storno ist dunkel und der Verwaltung vorbehalten.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>MRBR: Selektion, Rechnung öffnen, Abweichung prüfen, Sperre löschen, sichern — je Rechnung, und die Fälligkeit steht auf einem anderen Bild. In BC: Einkaufsrechnung öffnen, Zeilen gegen den Wareneingang prüfen, buchen; Kreditorenkarte öffnen, Sperre weg. Was bis Montag nicht frei ist, zahlt das Haus ohne Skonto oder gar nicht.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Gesperrt, fällig binnen 3 Tagen" zeigt die elf. Die Regel schlägt die sieben Kleinbeträge vor, „Alle freigeben" erledigt sie mit Namen im Protokoll; die vier größeren bleiben Entscheidungen, je ein Klick. In BC: „Zu buchen" mit „Buchen" je Zeile — eine Buchung, einmal gefragt, kein Rückgängig. „Zahlsperre ohne offenen Saldo" mit Regel und Freigabe. Ein Storno in SAP fragt Grund und Buchungsdatum und bleibt der Verwaltung vorbehalten.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="einkauf-buchhaltung" data-vorgaenge="28" data-minuten="4" data-klicks="18" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Tag, Einkauf und Buchhaltung<input name="vorgaenge" type="number" min="0" value="28"></label>
+        <label>Minuten je Vorgang in MRBR oder der Rechnungskarte<input name="minuten" type="number" min="0" step="0.5" value="4"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">112 min</dt><dd>je Tag in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">4,5 min</dt><dd>je Tag mit Klickda (zwei Regel-Freigaben, ein Klick je Entscheidung und Buchung)</dd></div>
+        <div><dt data-aus="stundenJahr">448 h</dt><dd>gewonnen im Jahr</dd></div>
+        <div><dt data-aus="euroJahr">29.115 €</dt><dd>im Jahr — vor dem Skonto, das nicht mehr verfällt</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: vier Minuten je Rechnung oder Kreditor, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
   <section class="abschnitt abschnitt-hell" id="naechster-schritt">
     <h2 data-reveal>Ihre Lage ist eine vierte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
