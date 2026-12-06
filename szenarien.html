@@ -186,6 +186,42 @@
     </form>
   </section>
 
+  <section class="abschnitt" id="lager-produktion">
+    <h2 data-reveal>5 · Lager und Produktion: Montag in der Fertigungssteuerung</h2>
+    <p class="abschnitt-intro" data-reveal>SAP S/4HANA · API_PRODUCTION_ORDER_2_SRV — und Business Central · Artikel</p>
+    <p data-reveal>Die Fertigungssteuerung hat 21 Aufträge für diese Woche, die noch nicht freigegeben sind. Bei 14 ist das Material bestätigt, bei 7 fehlt es — in CO02 sieht man das erst, wenn man jeden einzelnen öffnet. Sechs fertig gemeldete Aufträge von letzter Woche sind noch nicht technisch abgeschlossen und halten Reservierungen. Im Lager daneben: 17 gesperrte Artikel, 9 davon haben längst wieder Bestand, und 11 Artikel werden unter Einstand verkauft.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="lager-produktion" data-zahl="freizugeben">14</span></dt><dd>Fertigungsaufträge freizugeben — Material bestätigt, Start diese Woche</dd></div>
+      <div><dt><span data-szenario="lager-produktion" data-zahl="ohneMaterial">7</span></dt><dd>ohne Material — die Liste für den Einkauf</dd></div>
+      <div><dt><span data-szenario="lager-produktion" data-zahl="abzuschliessen">6</span></dt><dd>fertig gemeldet, technisch abzuschließen</dd></div>
+      <div><dt><span data-szenario="lager-produktion" data-zahl="gesperrtMitBestand">9</span></dt><dd>gesperrte Artikel, die wieder Bestand haben</dd></div>
+      <div><dt><span data-szenario="lager-produktion" data-zahl="unterEinstand">11</span></dt><dd>Artikel mit VK-Preis unter Einstand</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-lager-produktion.png" width="1280" height="800" alt="Klickda, Bereich Fertigungsaufträge, Sicht „Freizugeben": 14 Aufträge mit Spalten Auftrag, Material, Bezeichnung, Menge, Rückgemeldet, Start, Ende, Material, Freigabe, TECO; je Zeile die Knöpfe „Freigeben" und „Start …"; oben die Bereiche, darunter Lager: Artikel." loading="lazy">
+      <figcaption>Die Sicht „Freizugeben" aus der Demo — nur Aufträge mit bestätigtem Material; die Freigabe ist ein Funktionsimport und dunkel markiert, weil SAP sie nicht zurücknimmt.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>CO02: Auftrag öffnen, Verfügbarkeitsprüfung, Freigabe, sichern — je Auftrag; COHV hilft, sagt aber nicht, wo Material fehlt. Technischer Abschluss: wenn jemand daran denkt, meist am Monatsende. Artikelkarte in BC: Bestand prüfen, Sperre weg, Preis prüfen, schließen — je Artikel.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>Sicht „Freizugeben": nur die mit bestätigtem Material; die Regel schlägt sie vor, „Alle freigeben" erledigt vierzehn Freigaben als Funktionsimport mit Namen im Protokoll. „Ohne Material" ist die Liste für den Einkauf. „Technisch abzuschließen": ein Klick je Auftrag, rückgängig machbar. Im Lager: „Gesperrt, aber Bestand da" mit Regel und Freigabe, „VK-Preis unter Einstand" mit „VK-Preis …" je Zeile. Ein zweiter SAP-Service, derselbe Konnektor.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="lager-produktion" data-vorgaenge="40" data-minuten="3" data-klicks="19" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Tag, Produktion und Lager<input name="vorgaenge" type="number" min="0" value="40"></label>
+        <label>Minuten je Vorgang in CO02 oder der Artikelkarte<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">120 min</dt><dd>je Tag in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">4,75 min</dt><dd>je Tag mit Klickda (zwei Regel-Freigaben, ein Klick je Abschluss und Preis)</dd></div>
+        <div><dt data-aus="stundenJahr">480 h</dt><dd>gewonnen im Jahr</dd></div>
+        <div><dt data-aus="euroJahr">31.214 €</dt><dd>im Jahr — und die Reservierungen sind frei</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Auftrag oder Artikel, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
   <section class="abschnitt abschnitt-hell" id="naechster-schritt">
     <h2 data-reveal>Ihre Lage ist eine vierte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
