@@ -19,7 +19,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Klickda",
-    "url": "https://rawkeep.github.io/klickda-site/",
+    "url": "https://klickda.example/",
     "description": "Arbeits-Cockpit mit OData-Rückweg für SAP und Microsoft Dynamics 365 Business Central.",
     "inLanguage": "de"
   }
@@ -71,7 +71,7 @@
   </section>
 
   <section class="abschnitt abschnitt-hell" id="szenarien">
-    <h2 data-reveal>Drei Lagen, die Sie kennen</h2>
+    <h2 data-reveal>Lagen, die Sie kennen</h2>
     <p class="abschnitt-intro" data-reveal>Echte Demos mit Zahlen, die bei jedem Stand nachgezählt werden — und ein Rechner für das, was der Status quo Sie kostet.</p>
     <div class="karten">
       <article class="karte lift" data-reveal><h3>Montagmorgen im Versand</h3><p>38 Lieferungen heute fällig, 11 ohne Spediteur, 7 mit erledigter Haus-Sperre, der LKW kommt um 14:00. Achtzehn VL02N-Runden — oder zwölf Klicks.</p><p><a href="szenarien.html#montag-versand">Zur Lage →</a></p></article>
@@ -80,6 +80,7 @@
       <article class="karte lift" data-reveal data-delay="1"><h3>Lager und Produktion</h3><p>14 Fertigungsaufträge mit Material, die keiner freigibt, 6 ohne technischen Abschluss, 9 gesperrte Artikel mit Bestand, 11 unter Einstand. Freigabe als Funktionsimport, Abschluss rückgängig machbar, Preis in der Maske.</p><p><a href="szenarien.html#lager-produktion">Zur Lage →</a></p></article>
       <article class="karte lift" data-reveal data-delay="2"><h3>Einkauf und Buchhaltung</h3><p>16 Lieferantenrechnungen mit Zahlsperre vor dem Zahllauf, 7 davon Kleinbeträge; 12 Einkaufsrechnungen zu buchen, 5 Lieferanten zu Unrecht gesperrt. Freigabe mit zusammengesetztem Schlüssel, Storno mit Grund und Datum.</p><p><a href="szenarien.html#einkauf-buchhaltung">Zur Lage →</a></p></article>
       <article class="karte lift" data-reveal data-delay="2"><h3>Kreditsperren im CRM</h3><p>12 Konten gesperrt, 8 Limits genehmigt, zwei Masken je Konto. Mit Klickda ein Ablauf: Sperre weg, Limit neu, rückgängig als Ganzes.</p><p><a href="szenarien.html#kreditsperre-crm">Zur Lage →</a></p></article>
+      <article class="karte lift" data-reveal data-delay="1"><h3>Personal und Service</h3><p>9 Servicefälle über der Lösungsfrist, 6 nicht eskaliert, 7 Wiedervorlagen erreicht; 4 Austritte noch aktiv, 3 Eintritte ohne E-Mail. Lösen über CloseIncident, Personaldaten nur so weit gelesen, wie das Paket sie braucht.</p><p><a href="szenarien.html#personal-service">Zur Lage →</a></p></article>
     </div>
   </section>
 
@@ -170,6 +171,7 @@
     <h2 data-reveal>Stand der Entwicklung</h2>
     <p class="abschnitt-intro" data-reveal>Klickda wird offen gebaut: jede Version mit Tests gegen nachgebaute Gateways und einer Abnahme im echten Browser. Was hier steht, läuft.</p>
     <dl class="stand" data-reveal>
+      <div><dt>0.13.0 · Dezember 2026</dt><dd>Personal und Service: Fälle aus Dynamics 365 Customer Service mit Eskalation, Wiedervorlage und Lösen über die Aktion CloseIncident; Mitarbeitende aus Business Central mit Austritten und Eintritten. Datensparsam: ein Paket liest nur die Felder, die es nennt — auch beim Einzelsatz vor jedem Klick. Anzeigetexte kommen aus dem System. Siebtes Szenario. 150 Tests.</dd></div>
       <div><dt>0.12.0 · Dezember 2026</dt><dd>Einkauf und Buchhaltung: Lieferantenrechnungen aus SAP mit Zahlsperre, Freigabe und Storno als Funktionsimporte — mit zusammengesetztem Schlüssel aus Rechnung und Geschäftsjahr, den der Konnektor jetzt kann. Lieferanten und Einkaufsrechnungen aus Business Central. Sechstes Szenario vor dem Zahllauf. 137 Tests.</dd></div>
       <div><dt>0.11.0 · Dezember 2026</dt><dd>Lager und Produktion: Fertigungsaufträge aus SAP (zweiter Service am selben Konnektor) mit Freigabe und technischem Abschluss als Funktionsimporte, Artikel aus Business Central mit Sperre und Preis. Fünftes Szenario für die Fertigungssteuerung. 132 Tests.</dd></div>
       <div><dt>0.10.0 · Dezember 2026</dt><dd>Der Versandtag in SAP als Klick: kommissionieren, bestätigen, Warenausgang buchen über die Funktionsimporte des Lieferservice — Buchungen mit Nachfrage, Storno nur für die Verwaltung, ein Ablauf für alle drei. Und die Wirkung aus dem eigenen Protokoll: der Tagesbericht rechnet Minuten in der Maske gegen Klicks, als Annahme beschriftet. 127 Tests.</dd></div>

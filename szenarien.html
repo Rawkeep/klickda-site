@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Klickda — Drei Lagen, die Sie kennen</title>
-  <meta name="description" content="Drei echte Lagen aus Versand, Debitoren und CRM — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
-  <meta property="og:title" content="Klickda — Drei Lagen, die Sie kennen">
-  <meta property="og:description" content="Montagmorgen im Exportversand, Monatsende in Business Central, Kreditsperren im CRM: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
+  <title>Klickda — Lagen, die Sie kennen</title>
+  <meta name="description" content="Sieben echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal und Service — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
+  <meta property="og:description" content="Vom Exportversand bis zum Kundenservice, in SAP, Business Central und Dataverse: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Drei Lagen, drei Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Sieben Lagen, drei Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -256,6 +256,45 @@
         <div><dt data-aus="euroJahr">29.115 €</dt><dd>im Jahr — vor dem Skonto, das nicht mehr verfällt</dd></div>
       </dl>
       <p class="hinweis-klein">Annahmen, nicht Messungen: vier Minuten je Rechnung oder Kreditor, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt" id="personal-service">
+    <h2 data-reveal>7 · Personal und Service: der Monatserste</h2>
+    <p class="abschnitt-intro" data-reveal>Microsoft Dataverse · Dynamics 365 Customer Service — und Business Central · Mitarbeitende</p>
+    <p data-reveal>Montag, der 2. November. Im Kundenservice sind 42 Fälle offen, bei 9 ist die Lösungsfrist überschritten — 6 davon hat niemand eskaliert, weil die Warteschlange nach Eingang sortiert ist und nicht nach Frist. 7 Fälle warten auf den Kunden, die Wiedervorlage ist erreicht, und sie liegen trotzdem im Status „Warten auf Details". In der Personalabteilung sind 4 Austritte zum Monatsende in Business Central noch aktiv, auf sie lässt sich weiter buchen; von 6 Eintritten in den nächsten zwei Wochen haben 3 noch keine dienstliche E-Mail.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="personal-service" data-zahl="offen">42</span></dt><dd>offene Fälle im Kundenservice</dd></div>
+      <div><dt><span data-szenario="personal-service" data-zahl="fristUeberschritten">9</span></dt><dd>mit überschrittener Lösungsfrist</dd></div>
+      <div><dt><span data-szenario="personal-service" data-zahl="nichtEskaliert">6</span></dt><dd>davon nicht eskaliert — die Regel schlägt sie vor</dd></div>
+      <div><dt><span data-szenario="personal-service" data-zahl="wiedervorlage">7</span></dt><dd>warten auf den Kunden, Wiedervorlage erreicht</dd></div>
+      <div><dt><span data-szenario="personal-service" data-zahl="austrittFaellig">4</span></dt><dd>Austritte erreicht, im System noch aktiv</dd></div>
+      <div><dt><span data-szenario="personal-service" data-zahl="austritteKommend">2</span></dt><dd>Austritte in den nächsten 30 Tagen</dd></div>
+      <div><dt><span data-szenario="personal-service" data-zahl="eintritte">6</span></dt><dd>Eintritte in den nächsten 14 Tagen</dd></div>
+      <div><dt><span data-szenario="personal-service" data-zahl="ohneEmail">3</span></dt><dd>davon ohne dienstliche E-Mail</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-personal-service.png" width="1280" height="800" alt="Klickda, Bereich Service: Fälle, Sicht „Frist überschritten, nicht eskaliert": 6 Fälle mit Spalten Fall, Thema, Kunde, Priorität, Status, Lösen bis, Eskaliert; je Zeile die Knöpfe „Eskalieren", „Wartet auf Kunde …" und „Lösen …"; oben die Bereiche Personal: Mitarbeitende und Service: Fälle." loading="lazy">
+      <figcaption>Die Sicht „Frist überschritten, nicht eskaliert" aus der Demo — Kunde, Priorität und Status sind die Texte, die Dataverse selbst liefert; Lösen läuft über CloseIncident, Rückgängig reaktiviert.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>Customer Service: Ansicht nach Frist filtern, Fall öffnen, eskalieren, speichern; Wiedervorlagen einzeln öffnen und den Status zurücksetzen. Business Central: Mitarbeiterkarte suchen, Status ändern, speichern; die E-Mail nachtragen, wenn die IT sie geschickt hat. Was durchrutscht, steht in der Monatsauswertung — als Frist, die schon vorbei ist.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Frist überschritten, nicht eskaliert" zeigt die sechs. Die Regeln schlagen sie zur Eskalation vor und holen die sieben Wiedervorlagen zurück in die Bearbeitung, die Personalregel findet die vier Austritte — „Alle freigeben" erledigt alles mit Namen im Protokoll. Die E-Mail kommt über die Maske, Lösen fragt die Lösung. Gelesen wird nur, was das Paket nennt: keine Anschrift, kein Geburtsdatum.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="personal-service" data-vorgaenge="20" data-minuten="3" data-klicks="5" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Tag, Service und Personal<input name="vorgaenge" type="number" min="0" value="20"></label>
+        <label>Minuten je Vorgang im Fall oder in der Mitarbeiterkarte<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">60 min</dt><dd>je Tag in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">1,25 min</dt><dd>je Tag mit Klickda (zwei Regel-Freigaben, ein Klick je E-Mail)</dd></div>
+        <div><dt data-aus="stundenJahr">245 h</dt><dd>gewonnen im Jahr</dd></div>
+        <div><dt data-aus="euroJahr">15.911 €</dt><dd>im Jahr — vor dem Ärger über eine Frist, die keiner gesehen hat</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Fall oder Mitarbeiterkarte, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
     </form>
   </section>
 
