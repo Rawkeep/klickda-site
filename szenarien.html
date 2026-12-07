@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klickda — Lagen, die Sie kennen</title>
-  <meta name="description" content="Zwölf echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität, Instandhaltung, Außendienst und Inventur — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta name="description" content="Dreizehn echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität, Instandhaltung, Außendienst, Inventur und Messe-Leads — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
   <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
   <meta property="og:description" content="Vom Exportversand bis zum Stillstand am Wochenende, in SAP, Business Central, Dataverse und Eigenentwicklungen auf SAP BTP: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Zwölf Lagen, vier Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Dreizehn Lagen, vier Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -493,8 +493,47 @@
     </form>
   </section>
 
-  <section class="abschnitt" id="naechster-schritt">
-    <h2 data-reveal>Ihre Lage ist die dreizehnte</h2>
+  <section class="abschnitt" id="nach-der-messe">
+    <h2 data-reveal>13 · Vertrieb: Montag nach der Messe</h2>
+    <p class="abschnitt-intro" data-reveal>Microsoft Dataverse · Dynamics 365 Sales — Leads</p>
+    <p data-reveal>Montag nach der Messe. 180 Besucherkarten sind als Leads im Team „Messe-Eingang" gelandet — niemandem zugewiesen. 24 davon hat der Stand als heiß markiert, 56 sind gar nicht bewertet, 30 gehören zu Firmen, die längst Kunde sind, und bei 9 fehlt Firma oder E-Mail. Daneben stehen 70 Leads aus dem Frühjahr, die seit über 90 Tagen niemand angefasst hat. Wer in der ersten Woche nicht anruft, ruft nicht mehr an.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="messe">180</span></dt><dd>Messekontakte der letzten zwei Wochen</dd></div>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="heissImEingang">24</span></dt><dd>heiß, noch ohne Besitzer</dd></div>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="bestandskunden">30</span></dt><dd>Firma ist schon Kunde</dd></div>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="unbewertet">56</span></dt><dd>ohne Bewertung</dd></div>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="unvollstaendig">9</span></dt><dd>Firma oder E-Mail fehlt</dd></div>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="liegengeblieben">70</span></dt><dd>seit 90 Tagen unberührt</dd></div>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="qualifiziert">25</span></dt><dd>bisher qualifiziert</dd></div>
+      <div><dt><span data-szenario="nach-der-messe" data-zahl="disqualifiziert">30</span></dt><dd>bisher disqualifiziert</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-nach-der-messe.png" width="1280" height="800" alt="Klickda, Bereich Vertrieb: Leads, Sicht „Heiß, noch ohne Besitzer": 24 Leads mit Spalten Kontakt, Firma, Land, Bewertung, Besitzer (überall Messe-Eingang), Erfasst und Status; je Zeile die Knöpfe „Qualifizieren …", „Zuweisen …", „Bewerten …" und „Disqualifizieren …"." loading="lazy">
+      <figcaption>Die Sicht „Heiß, noch ohne Besitzer" aus der Demo. „Qualifizieren …" weist zu und qualifiziert in einem Klick; die Qualifizierung legt Konto, Kontakt und Chance an und lässt sich nicht zurücknehmen — Klickda sagt das vorher.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>Ansicht „Messe-Eingang", Lead öffnen, „Zuweisen", Benutzer suchen, bestätigen — 180-mal. Bewertung nachtragen. Heiße Leads „Qualifizieren", Dublettenprüfung abwarten, Konto und Kontakt bestätigen. Die alten Leads aus dem Frühjahr bleiben stehen, weil keine Ansicht sie zeigt, und verdünnen jede Auswertung.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Heiß, noch ohne Besitzer" zeigt die 24; „Qualifizieren …" weist jeden dem Gebiet zu und qualifiziert ihn in einem Klick — Konto nur, wenn die Firma noch keins hat, Kontakt und Chance beim Innendienst. Bei den vier ohne E-Mail hält der Ablauf nach dem Zuweisen an und sagt, warum. Den Rest verteilen drei Regeln nach Land und Bestandskunde, „Alle freigeben" weist sie zu — Rückgängig legt einen Lead zurück ins Team. Die 56 unbewerteten bekommen ihre Bewertung je Klick, eine vierte Regel räumt die 70 Liegengebliebenen ab.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="nach-der-messe" data-vorgaenge="250" data-minuten="3" data-klicks="84" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Leads nach der Messe, mit den liegengebliebenen<input name="vorgaenge" type="number" min="0" value="250"></label>
+        <label>Minuten je Lead in Dynamics 365 Sales<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">750 min</dt><dd>für diese Lage in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">21 min</dt><dd>mit Klickda (ein Klick je heißem und je unbewertetem Lead, vier Regel-Freigaben)</dd></div>
+        <div><dt data-aus="stundenJahr">3.038 h</dt><dd>im Jahr — wenn diese Lage an 250 Tagen stünde</dd></div>
+        <div><dt data-aus="euroJahr">197.438 €</dt><dd>im Jahr unter derselben Annahme</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Lead, 250 Arbeitstage. Eine Messe ist kein Tagesgeschäft — für Ihre Messen zählt die Zahl oben, die Jahreszahl unterstellt diese Lage an jedem Arbeitstag. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt abschnitt-hell" id="naechster-schritt">
+    <h2 data-reveal>Ihre Lage ist die vierzehnte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
     <p class="held-aktion" data-reveal>
       <a class="knopf knopf-primaer knopf-gross" href="index.html#kontakt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Pilot anfragen</a>
