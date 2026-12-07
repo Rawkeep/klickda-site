@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klickda — Lagen, die Sie kennen</title>
-  <meta name="description" content="Zehn echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität und Instandhaltung — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta name="description" content="Elf echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität, Instandhaltung und Außendienst — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
   <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
   <meta property="og:description" content="Vom Exportversand bis zum Stillstand am Wochenende, in SAP, Business Central, Dataverse und Eigenentwicklungen auf SAP BTP: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Zehn Lagen, vier Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Elf Lagen, vier Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -415,8 +415,47 @@
     </form>
   </section>
 
-  <section class="abschnitt" id="naechster-schritt">
-    <h2 data-reveal>Ihre Lage ist die elfte</h2>
+  <section class="abschnitt" id="aussendienst-abrechnung">
+    <h2 data-reveal>11 · Außendienst: vom Einsatz zur Rechnung</h2>
+    <p class="abschnitt-intro" data-reveal>Microsoft Dataverse · Dynamics 365 Field Service — und Business Central · Verkaufsrechnungen</p>
+    <p data-reveal>Montag, der 2. November, Wochenstart in der Disposition. In Field Service stehen 43 offene Arbeitsaufträge; bei 6 ist das zugesagte Zeitfenster verstrichen, ohne dass jemand beim Kunden war. 17 sind für die nächsten sieben Tage zugesagt, 9 davon haben noch keinen Termin. 14 Aufträge sind abgeschlossen und nicht gebucht, 12 davon schon vor heute — solange sie nicht gebucht sind, kommt in Business Central keine Rechnung an. Dort liegen 11 Rechnungsentwürfe, die niemand bucht, 4 davon ohne Nummer des Arbeitsauftrags.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="offen">43</span></dt><dd>offene Arbeitsaufträge</dd></div>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="zusageVerpasst">6</span></dt><dd>mit verpasstem Zusagefenster</dd></div>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="dieseWoche">17</span></dt><dd>zugesagt für die nächsten sieben Tage</dd></div>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="ungeplant">9</span></dt><dd>davon ohne Termin</dd></div>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="abzurechnen">14</span></dt><dd>abgeschlossen, nicht gebucht</dd></div>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="buchbar">12</span></dt><dd>davon vor heute abgeschlossen — die Regel schlägt sie zum Buchen vor</dd></div>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="entwuerfe">11</span></dt><dd>Rechnungsentwürfe in Business Central</dd></div>
+      <div><dt><span data-szenario="aussendienst-abrechnung" data-zahl="ohneBezug">4</span></dt><dd>davon ohne Nummer des Arbeitsauftrags</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-aussendienst-abrechnung.png" width="1280" height="800" alt="Klickda, Bereich Außendienst: Arbeitsaufträge, Sicht „Vor dem Stichtag abgeschlossen — buchbar": 12 Aufträge mit Spalten Auftrag, Arbeit, Kunde, Priorität, Zugesagt bis, Status, Abgeschlossen, Betrag; je Zeile der dunkle Knopf „Buchen"; oben die Bereiche Außendienst: Arbeitsaufträge und Außendienst: Rechnungen." loading="lazy">
+      <figcaption>Die Sicht „buchbar" aus der Demo — Kunde, Priorität und Status sind die Texte, die Field Service selbst liefert. Der Knopf ist dunkel, weil ein gebuchter Auftrag keine Änderung mehr annimmt; Klickda fragt vorher einmal.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>Field Service: Ansicht nach Systemstatus filtern, jeden Auftrag öffnen, das Zusagefenster ändern oder den Status auf Gebucht setzen, speichern. Business Central: Rechnungsentwurf suchen, öffnen, externe Belegnummer nachtragen, buchen, bestätigen. Was liegen bleibt, ist erledigte Arbeit, die keiner abrechnet — und ein Kunde, der auf den Techniker gewartet hat.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Vor dem Stichtag abgeschlossen — buchbar" zeigt die zwölf; die Regel schlägt sie zum Buchen vor, „Alle freigeben" bucht sie mit Namen im Protokoll — und sagt vorher, dass es kein Zurück gibt. Die sechs verpassten Zusagen wandern mit „Verschieben …" auf einen neuen Tag, Uhrzeit und Länge des Fensters bleiben. In Business Central schlägt eine zweite Regel die sieben Entwürfe mit Auftragsnummer zum Buchen vor; die vier ohne erledigt „Auftrag eintragen und buchen" mit je einem Klick.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="aussendienst-abrechnung" data-vorgaenge="33" data-minuten="3" data-klicks="12" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Tag, Aufträge und Rechnungen<input name="vorgaenge" type="number" min="0" value="33"></label>
+        <label>Minuten je Vorgang in Field Service oder Business Central<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">99 min</dt><dd>je Tag in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">3 min</dt><dd>je Tag mit Klickda (zwei Regel-Freigaben, ein Klick je verpasster Zusage und je Rechnung ohne Auftrag)</dd></div>
+        <div><dt data-aus="stundenJahr">400 h</dt><dd>gewonnen im Jahr</dd></div>
+        <div><dt data-aus="euroJahr">26.000 €</dt><dd>im Jahr — vor dem Umsatz, der erledigt ist und nicht abgerechnet</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Auftrag oder Rechnung, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt abschnitt-hell" id="naechster-schritt">
+    <h2 data-reveal>Ihre Lage ist die zwölfte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
     <p class="held-aktion" data-reveal>
       <a class="knopf knopf-primaer knopf-gross" href="index.html#kontakt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Pilot anfragen</a>
