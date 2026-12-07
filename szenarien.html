@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klickda — Lagen, die Sie kennen</title>
-  <meta name="description" content="Acht echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service und Vertrieb — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta name="description" content="Neun echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb und Qualität — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
   <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
-  <meta property="og:description" content="Vom Exportversand bis zum Kundenservice, in SAP, Business Central und Dataverse: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
+  <meta property="og:description" content="Vom Exportversand bis zum Audit, in SAP, Business Central, Dataverse und Eigenentwicklungen auf SAP BTP: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Acht Lagen, drei Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Neun Lagen, vier Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -337,8 +337,47 @@
     </form>
   </section>
 
-  <section class="abschnitt" id="naechster-schritt">
-    <h2 data-reveal>Ihre Lage ist eine vierte</h2>
+  <section class="abschnitt" id="qualitaet-audit">
+    <h2 data-reveal>9 · Qualität: eine Woche vor dem Audit</h2>
+    <p class="abschnitt-intro" data-reveal>Eigenentwicklung auf SAP BTP · CAP, OData V4, Anmeldung über XSUAA · Reklamationen und Prüfmittel</p>
+    <p data-reveal>Montag, der 2. November, das Überwachungsaudit nach ISO 9001 ist nächste Woche. Die Qualitäts-App ist eine Eigenentwicklung des Hauses auf SAP BTP — kein ERP-Modul, kein Standard-Connector. 23 Reklamationen sind offen; bei 7 ist die Antwortfrist an den Kunden verstrichen, 5 davon hat niemand übernommen. 6 sind wirksam abgearbeitet und stehen trotzdem offen. Bei den Prüfmitteln sind 9 mit überfälliger Kalibrierung noch freigegeben und messen in der Fertigung — jede Messung damit ist im Audit eine Abweichung. 12 werden in den nächsten zwei Wochen fällig.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="offen">23</span></dt><dd>offene Reklamationen</dd></div>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="fristUeberschritten">7</span></dt><dd>mit verstrichener Antwortfrist</dd></div>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="ohneVerantwortlich">5</span></dt><dd>davon hat niemand übernommen</dd></div>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="abzuschliessen">6</span></dt><dd>wirksam, aber nicht abgeschlossen</dd></div>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="ueberfaellig">9</span></dt><dd>Prüfmittel mit überfälliger Kalibrierung, noch freigegeben</dd></div>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="faellig">12</span></dt><dd>fällig in den nächsten 14 Tagen</dd></div>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="gesperrt">4</span></dt><dd>gesperrt</dd></div>
+      <div><dt><span data-szenario="qualitaet-audit" data-zahl="kalibrierung">3</span></dt><dd>beim Kalibrierdienst</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-qualitaet-audit.png" width="1280" height="800" alt="Klickda, Bereich Qualität: Prüfmittel, Sicht „Kalibrierung überfällig, noch freigegeben": 9 Prüfmittel mit Spalten Inventar, Prüfmittel, Standort, Kalibrierung fällig, Status; je Zeile die Knöpfe „Sperren …" und „Zur Kalibrierung"; oben die Bereiche Qualität: Reklamationen und Qualität: Prüfmittel." loading="lazy">
+      <figcaption>Die Sicht „Kalibrierung überfällig" aus der Demo — gelesen über den allgemeinen OData-V4-Konnektor mit einem Token aus XSUAA; Abschließen und Kalibrierung erfassen sind die eigenen Aktionen der App.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>In der App die Reklamationsliste nach Frist sortieren, jede öffnen, Verantwortlichen eintragen oder Frist mit dem Kunden neu setzen, speichern; die wirksamen einzeln abschließen. Daneben die Excel mit dem Kalibrierplan: überfällige Prüfmittel suchen, in der App sperren, Grund eintragen; was fällig wird, zum Kalibrierdienst melden, nach der Rückkehr den Schein erfassen. Was liegen bleibt, findet der Auditor.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>Zwei Regeln für die Reklamationen: die fünf ohne Verantwortlichen an die QS-Leitung, die sechs wirksamen zum Abschluss — „Alle freigeben" erledigt beides, Abschließen über die Aktion der App, Rückgängig öffnet wieder. Die neun überfälligen Prüfmittel schlägt eine Regel zur Sperre vor; was fällig wird, geht mit einem Klick zur Kalibrierung. Den Kalibrierschein erfasst ein Mensch, Klickda rechnet nichts davon selbst — die App setzt die nächste Fälligkeit, und das lässt sich nicht zurücknehmen.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="qualitaet-audit" data-vorgaenge="34" data-minuten="3" data-klicks="17" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Tag, Reklamationen und Prüfmittel<input name="vorgaenge" type="number" min="0" value="34"></label>
+        <label>Minuten je Vorgang in der App<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">102 min</dt><dd>je Tag in der App heute</dd></div>
+        <div><dt data-aus="klickdaMin">4,25 min</dt><dd>je Tag mit Klickda (drei Regel-Freigaben, ein Klick je Frist mit Verantwortlichem und je fälligem Prüfmittel)</dd></div>
+        <div><dt data-aus="stundenJahr">407 h</dt><dd>gewonnen im Jahr</dd></div>
+        <div><dt data-aus="euroJahr">26.474 €</dt><dd>im Jahr — vor der Abweichung im Auditbericht</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Reklamation oder Prüfmittel, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt abschnitt-hell" id="naechster-schritt">
+    <h2 data-reveal>Ihre Lage ist die zehnte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
     <p class="held-aktion" data-reveal>
       <a class="knopf knopf-primaer knopf-gross" href="index.html#kontakt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Pilot anfragen</a>
