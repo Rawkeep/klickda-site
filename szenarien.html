@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klickda — Lagen, die Sie kennen</title>
-  <meta name="description" content="Elf echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität, Instandhaltung und Außendienst — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta name="description" content="Zwölf echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität, Instandhaltung, Außendienst und Inventur — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
   <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
   <meta property="og:description" content="Vom Exportversand bis zum Stillstand am Wochenende, in SAP, Business Central, Dataverse und Eigenentwicklungen auf SAP BTP: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Elf Lagen, vier Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Zwölf Lagen, vier Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -454,8 +454,47 @@
     </form>
   </section>
 
-  <section class="abschnitt abschnitt-hell" id="naechster-schritt">
-    <h2 data-reveal>Ihre Lage ist die zwölfte</h2>
+  <section class="abschnitt abschnitt-hell" id="inventur-jahresende">
+    <h2 data-reveal>12 · Inventur: Zähltage, Sperren, Differenzen</h2>
+    <p class="abschnitt-intro" data-reveal>SAP S/4HANA · API_PHYSICAL_INVENTORY_DOC_SRV</p>
+    <p data-reveal>Anfang November läuft die Jahresinventur an — vorgezogen nach § 241 Abs. 3 HGB, gezählt wird ab Oktober. 40 Inventurbelege sind offen. Bei 6 liegt der Zähltag außerhalb des zulässigen Zeitraums oder fehlt ganz; in 4 Belegen wird gezählt, ohne dass die Buchungssperre gesetzt ist — jeder Wareneingang dort verfälscht die Differenz. 12 Belege sind fertig gezählt. In ihren Positionen stehen 28 Differenzen unter 100 €, 12 darüber ohne Differenzgrund und 12 mit Grund. 108 Positionen sind noch nicht gezählt.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="offen">40</span></dt><dd>offene Inventurbelege</dd></div>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="ausserhalbZeitraum">6</span></dt><dd>mit Zähltag außerhalb des Zeitraums oder ohne</dd></div>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="zaehlungOhneSperre">4</span></dt><dd>in Zählung, ohne Buchungssperre</dd></div>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="gezaehlt">12</span></dt><dd>fertig gezählt, Differenzen offen</dd></div>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="kleineDifferenz">28</span></dt><dd>Differenzen unter 100 € — die Hausregel bucht sie</dd></div>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="grossOhneGrund">12</span></dt><dd>ab 100 €, ohne Differenzgrund</dd></div>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="grossMitGrund">12</span></dt><dd>ab 100 €, mit Grund</dd></div>
+      <div><dt><span data-szenario="inventur-jahresende" data-zahl="nichtGezaehlt">108</span></dt><dd>Positionen noch nicht gezählt</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-inventur-jahresende.png" width="1280" height="800" alt="Klickda, Bereich Inventur: Differenzen, Sicht „Differenz unter 100 €": 28 Positionen mit Spalten Beleg, Pos., Material, Lagerort, Buchbestand, Gezählt, Einheit, Differenz in Euro, Grund; je Zeile der dunkle Knopf „Buchen" und daneben „Grund …"; oben die Bereiche Inventur: Belege und Inventur: Differenzen." loading="lazy">
+      <figcaption>Die Sicht „Differenz unter 100 €" aus der Demo. Der Knopf ist dunkel, weil aus einer gebuchten Differenz ein Materialbeleg wird, den nur eine Gegenbuchung aufhebt; Klickda fragt vorher einmal.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>MI24 für die Belegliste, MI02 je Beleg für Zähldatum und Buchungssperre, sichern. Dann MI20, die Differenzenliste: Position prüfen, Grund eintragen, in MI07 buchen — oder den ganzen Beleg auf einmal, mit allem, was niemand angesehen hat. Ein Zähltag im September fällt erst dem Prüfer auf.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Buchbar nach Hausregel" zeigt die vierzig, die unter 100 € liegen oder einen Grund haben; die Regel schlägt sie vor, „Alle freigeben" bucht sie Position für Position mit Namen im Protokoll — unumkehrbar, und so gekennzeichnet. Die zwölf großen ohne Grund lehnt Klickda ab, bevor SAP gefragt wird; „Grund und buchen …" erledigt beides in einem Klick. Eine zweite Regel setzt die vier Sperren, die sechs Zähltage gehen mit „Zähltag …" in den Zeitraum — einen Tag außerhalb nimmt Klickda nicht an.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="inventur-jahresende" data-vorgaenge="62" data-minuten="3" data-klicks="20" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Inventurtag, Belege und Positionen<input name="vorgaenge" type="number" min="0" value="62"></label>
+        <label>Minuten je Vorgang in MI02, MI20 oder MI07<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">186 min</dt><dd>je Tag in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">5 min</dt><dd>je Tag mit Klickda (zwei Regel-Freigaben, ein Klick je Zähltag und je großer Differenz ohne Grund)</dd></div>
+        <div><dt data-aus="stundenJahr">754 h</dt><dd>im Jahr — wenn diese Lage an 250 Tagen stünde</dd></div>
+        <div><dt data-aus="euroJahr">49.021 €</dt><dd>im Jahr unter derselben Annahme</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Beleg oder Position, 250 Arbeitstage. Eine Inventur ist kein Tagesgeschäft — für Ihre Inventurwochen zählt die Tageszahl oben, die Jahreszahl unterstellt diese Lage an jedem Arbeitstag. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt" id="naechster-schritt">
+    <h2 data-reveal>Ihre Lage ist die dreizehnte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
     <p class="held-aktion" data-reveal>
       <a class="knopf knopf-primaer knopf-gross" href="index.html#kontakt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Pilot anfragen</a>
