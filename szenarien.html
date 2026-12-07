@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klickda — Lagen, die Sie kennen</title>
-  <meta name="description" content="Neun echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb und Qualität — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta name="description" content="Zehn echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität und Instandhaltung — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
   <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
-  <meta property="og:description" content="Vom Exportversand bis zum Audit, in SAP, Business Central, Dataverse und Eigenentwicklungen auf SAP BTP: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
+  <meta property="og:description" content="Vom Exportversand bis zum Stillstand am Wochenende, in SAP, Business Central, Dataverse und Eigenentwicklungen auf SAP BTP: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Neun Lagen, vier Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Zehn Lagen, vier Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -376,8 +376,47 @@
     </form>
   </section>
 
-  <section class="abschnitt abschnitt-hell" id="naechster-schritt">
-    <h2 data-reveal>Ihre Lage ist die zehnte</h2>
+  <section class="abschnitt abschnitt-hell" id="instandhaltung-stillstand">
+    <h2 data-reveal>10 · Instandhaltung: Stillstand am Wochenende</h2>
+    <p class="abschnitt-intro" data-reveal>SAP S/4HANA · Wartungsaufträge (API_MAINTENANCEORDER) und Instandhaltungsmeldungen (API_MAINTNOTIFICATION)</p>
+    <p data-reveal>Montag, der 2. November. Am Samstag stehen die Linien still — das Fenster für alles, was im laufenden Betrieb nicht geht. 19 Wartungsaufträge sind dafür eingeplant; 11 davon haben bestätigte Ersatzteile und sind noch nicht freigegeben, bei 5 fehlen die Teile. Ohne Freigabe bis Freitag gibt es keine Arbeitspapiere und keine Reservierung. 6 Aufträge der letzten Wochen sind rückgemeldet und nicht technisch abgeschlossen. In den Meldungen stehen 31 offen; 7 Störungen sind längst behoben und trotzdem nicht abgeschlossen, 8 Störmeldungen haben keinen Auftrag — 5 davon mit Priorität Sehr hoch oder Hoch.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="stillstand">19</span></dt><dd>Wartungsaufträge im Stillstand am Wochenende</dd></div>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="freizugeben">11</span></dt><dd>davon mit bestätigten Teilen, nicht freigegeben</dd></div>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="ohneTeile">5</span></dt><dd>davon fehlen die Ersatzteile</dd></div>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="abzuschliessen">6</span></dt><dd>rückgemeldet, nicht technisch abgeschlossen</dd></div>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="offen">31</span></dt><dd>offene Meldungen</dd></div>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="behoben">7</span></dt><dd>Störung behoben, Meldung offen</dd></div>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="stoerungenOhneAuftrag">8</span></dt><dd>Störmeldungen ohne Auftrag</dd></div>
+      <div><dt><span data-szenario="instandhaltung-stillstand" data-zahl="dringendOhneAuftrag">5</span></dt><dd>davon dringend — die Liste für die Planung</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-instandhaltung-stillstand.png" width="1280" height="800" alt="Klickda, Bereich Instandhaltung: Aufträge, Sicht „Im Stillstand am Wochenende": 19 Wartungsaufträge mit Spalten Auftrag, Kurztext, Technischer Platz, Gewerk, Start, Ersatzteile, Freigabe; je Zeile die Knöpfe „Freigeben" und „Verschieben …"; oben die Bereiche Instandhaltung: Meldungen und Instandhaltung: Aufträge." loading="lazy">
+      <figcaption>Die Sicht „Im Stillstand am Wochenende" aus der Demo — das Fenster rechnet Klickda aus dem Stichtag; Gewerk und Ersatzteile stehen im Klartext, gefiltert und geschrieben wird der Code aus SAP.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>IW38 nach Eckstart filtern, jeden Auftrag in IW32 öffnen, Materialverfügbarkeit prüfen, freigeben oder Termine ändern, sichern; rückgemeldete Aufträge einzeln technisch abschließen. Daneben IW28 nach Störungsende durchsehen, jede Meldung in IW22 öffnen, abschließen, sichern. Was bis Freitag liegen bleibt, steht am Samstag ohne Papiere an der Linie.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Im Stillstand am Wochenende" zeigt die neunzehn. Die Regel schlägt die elf mit bestätigten Teilen zur Freigabe vor, „Alle freigeben" erledigt sie über den Funktionsimport — eine Freigabe nimmt SAP nicht zurück, Klickda sagt das vorher. Die fünf ohne Teile gehen mit „Verschieben …" auf den nächsten Stillstand, Start und Ende zusammen, die Dauer bleibt. TECO je Klick, rückgängig machbar. Die sieben behobenen Meldungen schließt eine zweite Regel; die dringenden Störungen ohne Auftrag sind die Liste für IW34 — anlegen tut sie ein Mensch.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="instandhaltung-stillstand" data-vorgaenge="29" data-minuten="3" data-klicks="13" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Vorgänge je Tag, Aufträge und Meldungen<input name="vorgaenge" type="number" min="0" value="29"></label>
+        <label>Minuten je Vorgang in IW32 oder IW22<input name="minuten" type="number" min="0" step="0.5" value="3"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">87 min</dt><dd>je Tag in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">3,25 min</dt><dd>je Tag mit Klickda (zwei Regel-Freigaben, ein Klick je Verschiebung und je technischem Abschluss)</dd></div>
+        <div><dt data-aus="stundenJahr">349 h</dt><dd>gewonnen im Jahr</dd></div>
+        <div><dt data-aus="euroJahr">22.682 €</dt><dd>im Jahr — vor dem Stillstand, der ohne Papiere verstreicht</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: drei Minuten je Auftrag oder Meldung, 250 Arbeitstage. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt" id="naechster-schritt">
+    <h2 data-reveal>Ihre Lage ist die elfte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
     <p class="held-aktion" data-reveal>
       <a class="knopf knopf-primaer knopf-gross" href="index.html#kontakt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Pilot anfragen</a>
