@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klickda — Lagen, die Sie kennen</title>
-  <meta name="description" content="Dreizehn echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität, Instandhaltung, Außendienst, Inventur und Messe-Leads — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
+  <meta name="description" content="Vierzehn echte Lagen aus Versand, Debitoren, CRM, Belegdurchlauf, Lager, Einkauf, Personal, Service, Vertrieb, Qualität, Instandhaltung, Außendienst, Inventur, Messe-Leads und Lieferengpass — mit Zahlen aus der Demo, dem Weg durch die ERP-Maske von heute und dem Klick mit Klickda. Rechnen Sie aus, was der Status quo Sie im Jahr kostet.">
   <meta property="og:title" content="Klickda — Lagen, die Sie kennen">
   <meta property="og:description" content="Vom Exportversand bis zum Stillstand am Wochenende, in SAP, Business Central, Dataverse und Eigenentwicklungen auf SAP BTP: so läuft es heute, so läuft es mit einem Klick. Mit Rechner.">
   <meta property="og:type" content="article">
@@ -40,7 +40,7 @@
 
   <section class="held bg-glow">
     <div class="inhalt">
-      <p class="held-ueberzeile">Dreizehn Lagen, vier Systeme, ein Klick</p>
+      <p class="held-ueberzeile">Vierzehn Lagen, vier Systeme, ein Klick</p>
       <h1>So sieht Ihr Dienstag aus.</h1>
       <p class="held-text">Jede Lage hier ist eine echte Demo: Daten in nachgebauten Gateways, dieselben Sichten und Regeln, die ein Pilot bekommt, Bildschirmfotos aus der automatischen Abnahme. Die Zahlen stehen so im Code und werden bei jedem Stand nachgezählt. Und am Ende jeder Lage rechnen Sie selbst, was der Status quo kostet — mit Ihren Zahlen.</p>
       <p class="held-neben"><code>npm run demo -- --szenario montag-versand</code> startet jede Lage lokal, ohne echtes System.</p>
@@ -532,8 +532,47 @@
     </form>
   </section>
 
-  <section class="abschnitt abschnitt-hell" id="naechster-schritt">
-    <h2 data-reveal>Ihre Lage ist die vierzehnte</h2>
+  <section class="abschnitt abschnitt-hell" id="lieferengpass">
+    <h2 data-reveal>14 · Lieferengpass: drei Wochen Verzug auf einem Artikel</h2>
+    <p class="abschnitt-intro" data-reveal>Microsoft Dynamics 365 Business Central · Auftragszeilen (im Auftrag enthalten)</p>
+    <p data-reveal>Montag, 7:40. Der Lieferant meldet für den Ventilblock VB-2 drei Wochen Verzug. 84 offene Auftragszeilen tragen den Artikel, 64 davon gehen aus dem Hauptlager hinaus, bevor die Ware kommt: Kleinmengen, die das Lager Süd aus seinem Bestand liefern kann, große Mengen, die warten müssen, und Zeilen in Aufträgen, die schon freigegeben sind — dort lässt Business Central keine Änderung an der Zeile zu. Daneben die offenen Zeilen aller anderen Artikel, die bleiben, wie sie sind.</p>
+    <dl class="stand zahlen" data-reveal>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="engpass">84</span></dt><dd>offene Zeilen mit dem Engpassartikel</dd></div>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="kritisch">64</span></dt><dd>aus dem Hauptlager, fällig vor der Ware</dd></div>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="kleinmengen">36</span></dt><dd>Kleinmengen bis 20 Stück</dd></div>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="grossmengen">20</span></dt><dd>große Mengen, die warten müssen</dd></div>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="freigegeben">8</span></dt><dd>in freigegebenen Aufträgen</dd></div>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="ausSued">6</span></dt><dd>laufen schon über das Lager Süd</dd></div>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="spaeter">14</span></dt><dd>erst nach der Ware fällig</dd></div>
+      <div><dt><span data-szenario="lieferengpass" data-zahl="andere">296</span></dt><dd>offene Zeilen anderer Artikel</dd></div>
+    </dl>
+    <figure class="bild" data-reveal>
+      <img src="szenario-lieferengpass.png" width="1280" height="800" alt="Klickda, Bereich Auftragszeilen, Sicht „Engpass: fällig vor der Ware": 64 Zeilen mit Spalten Auftrag, Kunde, Artikel A-10001, Bezeichnung, Menge, Warenausgang, Lager und Auftragsstatus; bei offenen Aufträgen die Knöpfe „Lager …" und „Verschieben …", bei freigegebenen keine." loading="lazy">
+      <figcaption>Die Sicht „Engpass: fällig vor der Ware" aus der Demo. Auftrag, Kunde und Auftragsstatus stehen neben jeder Zeile — Klickda liest die Zeilen über den Auftrag, weil Business Central sie nur dort herausgibt. Zeilen freigegebener Aufträge bieten keinen Knopf an.</figcaption>
+    </figure>
+    <div class="karten">
+      <article class="karte" data-reveal><h3>Heute</h3><p>Auftragszeilen nach Artikel filtern, Auftrag für Auftrag öffnen, Zeile suchen, Lagerortcode oder Warenausgangsdatum ändern, Verfügbarkeit bestätigen. Bei einem freigegebenen Auftrag erst „Erneut öffnen", dann ändern, dann wieder freigeben — und wer das vergisst, bekommt die Fehlermeldung von Business Central erst beim Speichern.</p></article>
+      <article class="karte" data-reveal data-delay="1"><h3>Mit Klickda</h3><p>„Engpass: fällig vor der Ware" zeigt die 64 Zeilen samt Auftrag, Kunde und Status. Eine Regel schlägt die Kleinmengen für das Lager Süd vor, „Alle freigeben" stellt sie um, Rückgängig je Zeile. Die großen Mengen bekommen ihren neuen Warenausgang über die Maske. Bei freigegebenen Aufträgen sagt Klickda vor dem Klick, warum es nicht geht: erst „Zurück an Vertrieb", Zeilen neu ziehen, verschieben, wieder freigeben. Vor jedem Klick liest Klickda Zeile und Auftrag frisch — wird der Auftrag dazwischen freigegeben, sehen Sie vorher und jetzt, statt einer Fehlermeldung.</p></article>
+    </div>
+    <form class="formular rechner" data-rechner="lieferengpass" data-vorgaenge="64" data-minuten="8" data-klicks="48" data-reveal>
+      <h3>Was der Status quo kostet — mit Ihren Zahlen</h3>
+      <div class="rechner-felder">
+        <label>Betroffene Auftragszeilen<input name="vorgaenge" type="number" min="0" value="64"></label>
+        <label>Minuten je Zeile in Business Central<input name="minuten" type="number" min="0" step="0.5" value="8"></label>
+        <label>Stundensatz in €<input name="stundensatz" type="number" min="0" value="65"></label>
+      </div>
+      <dl class="stand rechner-aus">
+        <div><dt data-aus="statusQuoMin">512 min</dt><dd>für diese Lage in den Masken heute</dd></div>
+        <div><dt data-aus="klickdaMin">12 min</dt><dd>mit Klickda (ein Klick je großer Menge, drei je freigegebenem Auftrag, vier fürs Ziehen und die Regel)</dd></div>
+        <div><dt data-aus="stundenJahr">2.083 h</dt><dd>im Jahr — wenn diese Lage an 250 Tagen stünde</dd></div>
+        <div><dt data-aus="euroJahr">135.417 €</dt><dd>im Jahr unter derselben Annahme</dd></div>
+      </dl>
+      <p class="hinweis-klein">Annahmen, nicht Messungen: acht Minuten je Zeile, 250 Arbeitstage. Ein Lieferengpass ist kein Tagesgeschäft — für Ihren Engpass zählt die Zahl oben, die Jahreszahl unterstellt diese Lage an jedem Arbeitstag. Der Rechner rechnet lokal, sendet nichts.</p>
+    </form>
+  </section>
+
+  <section class="abschnitt" id="naechster-schritt">
+    <h2 data-reveal>Ihre Lage ist die fünfzehnte</h2>
     <p data-reveal>Jede dieser Lagen ist ein Workflow-Paket: eine Datei mit Bereich, Sichten, Kommandos, Regeln und Abläufen. Ihre Lage wird die nächste — im Pilot, mit einem Bereich, einer Sicht und einem Feld, in sechs Wochen. Was dabei entsteht, gehört Ihnen: das Übergabe-Paket enthält den Prozess, die Spezifikation mit Code und das Protokoll.</p>
     <p class="held-aktion" data-reveal>
       <a class="knopf knopf-primaer knopf-gross" href="index.html#kontakt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Pilot anfragen</a>
